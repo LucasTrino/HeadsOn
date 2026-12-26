@@ -1,4 +1,4 @@
 {
   "handler": "testPlugin",
-  "modulePath": "./test-plugin/index.ts"
+  "modulePath": "./test-plugin/index.js"
 }
