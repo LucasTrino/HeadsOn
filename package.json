@@ -3,44 +3,45 @@
   "version": "1.0.0",
   "description": "A modular CLI tool for managing automations with plugin-based architecture in Node.js",
   "keywords": [
-    "CLI",
-    "HeadsOn"
+    "cli",
+    "automation",
+    "plugin",
+    "headson"
   ],
   "license": "ISC",
   "author": "Lucas Trino <lucastrino@outlook.com>",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "dev": "nodemon src/index.js",
-    "dev:cli": "nodemon src/bin/index.js testPlugin:teste --greeting 'Olá'",
-    "build": "tsc",
-    "prepare": "husky"
-  },
   "type": "module",
-  "main": "dist/index.js",
+  "main": "src/index.js",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./src/index.js"
   },
   "bin": {
-    "headson": "./bin/index"
+    "headson": "./src/bin/index.js"
   },
-  "preferGlobal": true,
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "dev:cli": "nodemon src/bin/index.js testPlugin:teste --greeting 'Olá'"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "os": [
     "win32"
   ],
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^14.0.0"
+  },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
     "@types/node": "^24.0.10",
     "husky": "^9.1.7",
     "nodemon": "^3.1.10"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "dependencies": {
-    "chalk": "^5.4.1",
-    "commander": "^14.0.0"
   }
 }
